@@ -1,84 +1,208 @@
--- MySQL dump 10.13  Distrib 5.7.17, for Win64 (x86_64)
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1    Database: fullstack
--- ------------------------------------------------------
--- Server version	5.5.5-10.4.32-MariaDB
+-- Host: 127.0.0.1
+-- Generation Time: Dec 18, 2026 at 04:19 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+/*!40101 SET NAMES utf8mb4 */;
 
-CREATE DATABASE IF NOT EXISTS `fullstack`;
-USE `fullstack`;
+--
+-- Database: `fullstack`
+--
+
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `jawaban`
 --
 
-DROP TABLE IF EXISTS `jawaban`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `jawaban` (
-  `idjawaban` int(11) NOT NULL AUTO_INCREMENT,
+  `idjawaban` int(11) NOT NULL,
   `idsoal` int(11) NOT NULL,
   `isi_jawaban` text DEFAULT NULL,
-  `benarkah` tinyint(1) DEFAULT NULL,
-  PRIMARY KEY (`idjawaban`),
-  KEY `fk_jawaban_soal_idx` (`idsoal`),
-  CONSTRAINT `fk_jawaban_soal` FOREIGN KEY (`idsoal`) REFERENCES `soal` (`idsoal`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `benarkah` tinyint(1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 --
 -- Dumping data for table `jawaban`
 --
 
-LOCK TABLES `jawaban` WRITE;
-/*!40000 ALTER TABLE `jawaban` DISABLE KEYS */;
-INSERT INTO `jawaban` VALUES (1,1,'Gary',1),(2,1,'Larry',0),(3,1,'Jerry',0),(4,1,'Rocky',0),(5,2,'Chum Bucket',0),(6,2,'Krusty Krab',1),(7,2,'Barg\'N-Mart',0),(8,2,'Weenie Hut Jr.',0),(9,3,'Squidward Tentacles',0),(10,3,'Mrs. Puff',0),(11,3,'Sheldon J. Plankton',1),(12,3,'Flying Dutchman',0),(13,15,'Patrick Star',1),(14,15,'Sandy Cheeks',0),(15,15,'Larry the Lobster',0),(16,15,'Mrs. Puff',0),(17,99,'Gitar',0),(18,99,'Klarinet',1),(19,99,'Drum',0),(20,99,'Biola',0),(21,42,'Di dalam Nanas',0),(22,42,'Di bawah Batu',0),(23,42,'Kubah Kaca (Treedome)',1),(24,42,'Di dalam Jangkar Kapal',0),(25,77,'Mermaid Man',1),(26,77,'Batman',0),(27,77,'Sponge Tron',0),(28,77,'Super Ray',0),(29,88,'Kelp City',0),(30,88,'Rock Bottom',0),(31,88,'Shell City',0),(32,88,'Bikini Bottom',1),(33,23,'Pearl',1),(34,23,'Karen',0),(35,23,'Sandy',0),(36,23,'Mindy',0),(37,55,'Mrs. Puff',0),(38,55,'Pearl',0),(39,55,'Karen',1),(40,55,'Betsy',0),(41,61,'Kuda Laut',0),(42,61,'Ubur-ubur',1),(43,61,'Cacing Tanah',0),(44,61,'Kerang',0),(45,34,'Uang',1),(46,34,'Krabby Patty',0),(47,34,'Resep Rahasia',0),(48,34,'Mutiara',0),(49,89,'Mrs. Puff',1),(50,89,'Mr. Krabs',0),(51,89,'Plankton',0),(52,89,'Squidward',0),(53,11,'Nanas',0),(54,11,'Jangkar Kapal',0),(55,11,'Patung Moai (Kepala Paskah)',0),(56,11,'Batu',1),(57,105,'Barnacle Boy',1),(58,105,'Man Ray',0),(59,105,'Dirty Bubble',0),(60,105,'Krabby Boy',0);
-/*!40000 ALTER TABLE `jawaban` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `jawaban` (`idjawaban`, `idsoal`, `isi_jawaban`, `benarkah`) VALUES
+(1, 1, 'Gary', 1),
+(2, 1, 'Larry', 0),
+(3, 1, 'Jerry', 0),
+(4, 1, 'Rocky', 0),
+(5, 2, 'Chum Bucket', 0),
+(6, 2, 'Krusty Krab', 1),
+(7, 2, 'Barg\'N-Mart', 0),
+(8, 2, 'Weenie Hut Jr.', 0),
+(9, 3, 'Squidward Tentacles', 0),
+(10, 3, 'Mrs. Puff', 0),
+(11, 3, 'Sheldon J. Plankton', 1),
+(12, 3, 'Flying Dutchman', 0),
+(13, 5, 'Patrick Star', 1),
+(14, 5, 'Sandy Cheeks', 0),
+(15, 5, 'Larry the Lobster', 0),
+(16, 5, 'Mrs. Puff', 0),
+(17, 8, 'Gitar', 0),
+(18, 8, 'Klarinet', 1),
+(19, 8, 'Drum', 0),
+(20, 8, 'Biola', 0),
+(21, 11, 'Di dalam Nanas', 0),
+(22, 11, 'Di bawah Batu', 0),
+(23, 11, 'Kubah Kaca (Treedome)', 1),
+(24, 11, 'Di dalam Jangkar Kapal', 0),
+(25, 15, 'Mermaid Man', 1),
+(26, 15, 'Batman', 0),
+(27, 15, 'Sponge Tron', 0),
+(28, 15, 'Super Ray', 0),
+(29, 23, 'Kelp City', 0),
+(30, 23, 'Rock Bottom', 0),
+(31, 23, 'Shell City', 0),
+(32, 23, 'Bikini Bottom', 1),
+(33, 34, 'Pearl', 1),
+(34, 34, 'Karen', 0),
+(35, 34, 'Sandy', 0),
+(36, 34, 'Mindy', 0),
+(37, 42, 'Mrs. Puff', 0),
+(38, 42, 'Pearl', 0),
+(39, 42, 'Karen', 1),
+(40, 42, 'Betsy', 0),
+(41, 55, 'Kuda Laut', 0),
+(42, 55, 'Ubur-ubur', 1),
+(43, 55, 'Cacing Tanah', 0),
+(44, 55, 'Kerang', 0),
+(45, 61, 'Uang', 1),
+(46, 61, 'Krabby Patty', 0),
+(47, 61, 'Resep Rahasia', 0),
+(48, 61, 'Mutiara', 0),
+(49, 77, 'Mrs. Puff', 1),
+(50, 77, 'Mr. Krabs', 0),
+(51, 77, 'Plankton', 0),
+(52, 77, 'Squidward', 0),
+(53, 88, 'Nanas', 0),
+(54, 88, 'Jangkar Kapal', 0),
+(55, 88, 'Patung Moai (Kepala Paskah)', 0),
+(56, 88, 'Batu', 1),
+(57, 89, 'Barnacle Boy', 1),
+(58, 89, 'Man Ray', 0),
+(59, 89, 'Dirty Bubble', 0),
+(60, 89, 'Krabby Boy', 0),
+(61, 99, 'Krusty Krab', 0),
+(62, 99, 'Chum Bucket', 1),
+(63, 99, 'Weenie Hut Jr.', 0),
+(64, 99, 'Salty Spitoon', 0),
+(65, 105, 'Di sebelah kanan rumah Patrick', 0),
+(66, 105, 'Di antara rumah SpongeBob dan Patrick', 1),
+(67, 105, 'Di atas pohon di Treedome', 0),
+(68, 105, 'Di belakang Krusty Krab', 0),
+(69, 108, 'Biru', 0),
+(70, 108, 'Merah', 0),
+(71, 108, 'Cokelat', 1),
+(72, 108, 'Hijau', 0),
+(73, 114, 'Larry the Lobster', 1),
+(74, 114, 'Bubble Bass', 0),
+(75, 114, 'Kevin C. Cucumber', 0),
+(76, 114, 'Squilliam Fancyson', 0),
+(77, 120, 'Bikini Beach', 0),
+(78, 120, 'Goo Lagoon', 1),
+(79, 120, 'Shell Lagoon', 0),
+(80, 120, 'Coral Bay', 0);
+
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `soal`
 --
 
-DROP TABLE IF EXISTS `soal`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `soal` (
-  `idsoal` int(11) NOT NULL AUTO_INCREMENT,
+  `idsoal` int(11) NOT NULL,
   `nomor` int(11) DEFAULT NULL,
   `pertanyaan` text DEFAULT NULL,
-  `halaman_ke` int(11) DEFAULT NULL,
-  PRIMARY KEY (`idsoal`)
-) ENGINE=InnoDB AUTO_INCREMENT=106 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+  `halaman_ke` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 --
 -- Dumping data for table `soal`
 --
 
-LOCK TABLES `soal` WRITE;
-/*!40000 ALTER TABLE `soal` DISABLE KEYS */;
-INSERT INTO `soal` VALUES (1,1,'Siapa nama siput peliharaan SpongeBob?',1),(2,2,'Di mana SpongeBob SquarePants bekerja?',1),(3,3,'Siapa musuh bebuyutan Tuan Krabs yang selalu berusaha mencuri resep rahasia Krabby Patty?',1),(11,14,'Berbentuk apakah rumah tempat Patrick Star tinggal?',5),(15,4,'Siapa nama sahabat terbaik SpongeBob?',2),(23,9,'Siapa nama anak perempuan Tuan Krabs yang berwujud paus?',3),(34,12,'Benda apa yang paling disukai dan dicintai oleh Tuan Krabs di dunia ini?',4),(42,6,'Di mana tempat tinggal Sandy Cheeks di Bikini Bottom?',2),(55,10,'Siapa nama istri komputer pintar milik Plankton?',4),(61,11,'Hewan apa yang sangat suka ditangkap SpongeBob menggunakan jaring?',4),(77,7,'Siapa pahlawan super idola SpongeBob dan Patrick?',3),(88,8,'Apa nama kota tempat SpongeBob dan teman-temannya tinggal?',3),(89,13,'Siapa nama guru sekolah mengemudi kapal milik SpongeBob?',5),(99,5,'Instrumen musik apa yang sering dimainkan oleh Squidward?',2),(105,15,'Siapa nama pahlawan super pendamping (sidekick) dari Mermaid Man?',5);
-/*!40000 ALTER TABLE `soal` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+INSERT INTO `soal` (`idsoal`, `nomor`, `pertanyaan`, `halaman_ke`) VALUES
+(1, 1, 'Siapa nama siput peliharaan SpongeBob?', 1),
+(2, 2, 'Di mana SpongeBob SquarePants bekerja?', 1),
+(3, 3, 'Siapa musuh bebuyutan Tuan Krabs yang selalu berusaha mencuri resep rahasia Krabby Patty?', 1),
+(5, 4, 'Siapa nama sahabat terbaik SpongeBob?', 1),
+(8, 5, 'Instrumen musik apa yang sering dimainkan oleh Squidward?', 2),
+(11, 6, 'Di mana tempat tinggal Sandy Cheeks di Bikini Bottom?', 2),
+(15, 7, 'Siapa pahlawan super idola SpongeBob dan Patrick?', 2),
+(23, 8, 'Apa nama kota tempat SpongeBob dan teman-temannya tinggal?', 2),
+(34, 9, 'Siapa nama anak perempuan Tuan Krabs yang berwujud paus?', 3),
+(42, 10, 'Siapa nama istri komputer pintar milik Plankton?', 3),
+(55, 11, 'Hewan apa yang sangat suka ditangkap SpongeBob menggunakan jaring?', 3),
+(61, 12, 'Benda apa yang paling disukai dan dicintai oleh Tuan Krabs di dunia ini?', 3),
+(77, 13, 'Siapa nama guru sekolah mengemudi kapal milik SpongeBob?', 4),
+(88, 14, 'Berbentuk apakah rumah tempat Patrick Star tinggal?', 4),
+(89, 15, 'Siapa nama pahlawan super pendamping (sidekick) dari Mermaid Man?', 4),
+(99, 16, 'Apa nama restoran milik Plankton yang berseberangan dengan Krusty Krab?', 4),
+(105, 17, 'Di mana letak rumah Squidward Tentacles?', 5),
+(108, 18, 'Apa warna celana yang selalu dipakai oleh SpongeBob?', 5),
+(114, 19, 'Siapa nama lobster berotot yang sering menjaga Pantai Goo Lagoon?', 5),
+(120, 20, 'Apa nama pantai tempat warga Bikini Bottom sering berjemur?', 5);
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `jawaban`
+--
+ALTER TABLE `jawaban`
+  ADD PRIMARY KEY (`idjawaban`),
+  ADD KEY `fk_jawaban_soal_idx` (`idsoal`);
+
+--
+-- Indexes for table `soal`
+--
+ALTER TABLE `soal`
+  ADD PRIMARY KEY (`idsoal`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `jawaban`
+--
+ALTER TABLE `jawaban`
+  MODIFY `idjawaban` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
+
+--
+-- AUTO_INCREMENT for table `soal`
+--
+ALTER TABLE `soal`
+  MODIFY `idsoal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `jawaban`
+--
+ALTER TABLE `jawaban`
+  ADD CONSTRAINT `fk_jawaban_soal` FOREIGN KEY (`idsoal`) REFERENCES `soal` (`idsoal`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+COMMIT;
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-09-24 18:02:06
