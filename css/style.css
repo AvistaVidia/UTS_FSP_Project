@@ -1,4 +1,3 @@
-/* ===== DEFAULT = TAMPILAN HP (tanpa @media) ===== */
 body {
     background-color: lightyellow;
     margin: 0;
@@ -17,7 +16,6 @@ body {
     margin-bottom: 30px;
 }
 
-/* Halaman soal: 1 kolom */
 #frmSoal {
     display: grid;
     grid-template-columns: 1fr;
@@ -27,7 +25,6 @@ body {
     background-color: white;
 }
 
-/* Halaman kesimpulan: 1 kolom */
 .hasil-soal {
     display: grid;
     grid-template-columns: 1fr;
@@ -78,7 +75,6 @@ body {
     text-decoration: none;
 }
 
-/* ===== LAYAR SEDANG (>= 640px): 2 kolom ===== */
 @media (min-width: 640px) {
     body { padding: 25px; }
     .container { width: 85%; padding: 20px; }
@@ -86,7 +82,6 @@ body {
     .hasil-soal { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ===== LAYAR LEBAR (>= 1280px): 3 kolom ===== */
 @media (min-width: 1280px) {
     body { padding: 30px; }
     .container { width: 70%; }
