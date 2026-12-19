@@ -63,8 +63,8 @@ $nilai = $jumlahBenar * 10;
             <div class="soal">
                 <h3>Soal <?php echo $s['nomor']; ?></h3>
                 <p><?php echo htmlentities($s['pertanyaan']); ?></p>
-                <p>Jawaban:<b><?php echo htmlentities($teksJawaban); ?></b></p>
-                <p>Status:<b><?php echo $status; ?></b></p>
+                <p>Jawaban: <b><?php echo htmlentities($teksJawaban); ?></b></p>
+                <p>Status: <b><?php echo $status; ?></b></p>
                 <?php
                 if ($status == "Salah") {
                     $dataBenar = $objJawaban->getJawabanBenar($idsoal);

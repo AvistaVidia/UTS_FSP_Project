@@ -16,20 +16,23 @@
     <script src="js/jquery.min.js"></script>
     <script>
         function muatHalaman(aksi) {
-            var data = { aksi: aksi };
-
-            $("#area_soal input:checked").each(function () {
-                data[$(this).attr("name")] = $(this).val();
-            });
-
-            $.post("ajax_soal.php", data)
-                .done(function (hasil) {
+            var formData = new FormData($("#frmSoal")[0]);
+            formData.append("aksi", aksi);
+            $.ajax({
+                url: "ajax_soal.php",
+                type: "POST",
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (hasil) {
                     if (hasil == "selesai") {
                         window.location.href = "kesimpulan.php";
                     } else {
                         $("#area_soal").html(hasil);
                     }
-                });
+                }
+            });
         }
 
         $('body').on('click', '#btn_next', function () {

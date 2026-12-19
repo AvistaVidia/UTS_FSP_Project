@@ -1,31 +1,38 @@
+/* ===== DEFAULT = TAMPILAN HP (tanpa @media) ===== */
 body {
     background-color: lightyellow;
     margin: 0;
-    padding: 30px;
+    padding: 15px;
 }
 
 .container {
-    width: 70%;
     margin: auto;
     background-color: lightcyan;
-    padding: 20px;
+    padding: 15px;
     overflow: auto;
 }
 
 .nilai {
     text-align: center;
     margin-bottom: 30px;
-    
 }
 
-/* Wadah utama soal: grid 3 kolom sejajar seperti contoh */
+/* Halaman soal: 1 kolom */
 #frmSoal {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 15px;
     border: 2px solid black;
     padding: 15px;
     background-color: white;
+}
+
+/* Halaman kesimpulan: 1 kolom */
+.hasil-soal {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
 .soal {
@@ -34,19 +41,30 @@ body {
     background-color: lightpink;
 }
 
-/* Pilihan jawaban turun ke bawah (vertikal) */
 .opsi {
     display: block;
     margin: 6px 0;
+    padding: 4px 0;
     cursor: pointer;
 }
 
-/* Baris navigasi penuh di bawah grid */
 .navigasi {
     grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
+}
+
+#btn_previous,
+#btn_next {
+    font-size: 16px;
+    width: 100px;
+    height: 50px;
+    text-align: center;
+}
+
+#btn_next {
+    margin-left: auto;
 }
 
 .btn {
@@ -60,48 +78,18 @@ body {
     text-decoration: none;
 }
 
-#btn_previous {
-    float:left; 
-    font-size:16px;
-    width: 100px;
-    height: 50px;
-    text-align: center;
-}
-#btn_next {
-    float:right;
-    font-size:16px;
-     width: 100px;
-    height: 50px;
-    text-align: center;
+/* ===== LAYAR SEDANG (>= 640px): 2 kolom ===== */
+@media (min-width: 640px) {
+    body { padding: 25px; }
+    .container { width: 85%; padding: 20px; }
+    #frmSoal { grid-template-columns: repeat(2, 1fr); }
+    .hasil-soal { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* LAYAR SEDANG (Tablet: 2 kolom sejajar) */
-@media (max-width: 1199px) {
-    body {
-        padding: 25px;
-    }
-
-    .container {
-        width: 85%;
-    }
-
-    #frmSoal {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* SMARTPHONE (Mobile: 1 kolom ke bawah) */
-@media (max-width: 767px) {
-    body {
-        padding: 15px;
-    }
-
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
-
-    #frmSoal {
-        grid-template-columns: 1fr;
-    }
+/* ===== LAYAR LEBAR (>= 1280px): 3 kolom ===== */
+@media (min-width: 1280px) {
+    body { padding: 30px; }
+    .container { width: 70%; }
+    #frmSoal { grid-template-columns: repeat(3, 1fr); }
+    .hasil-soal { grid-template-columns: repeat(3, 1fr); }
 }

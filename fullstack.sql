@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 18, 2026 at 04:19 PM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.5.13
+-- Generation Time: Dec 19, 2026 at 01:17 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `fullstack`
 --
+CREATE DATABASE IF NOT EXISTS `fullstack` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `fullstack`;
 
 -- --------------------------------------------------------
 
@@ -27,12 +29,13 @@ SET time_zone = "+00:00";
 -- Table structure for table `jawaban`
 --
 
+DROP TABLE IF EXISTS `jawaban`;
 CREATE TABLE `jawaban` (
   `idjawaban` int(11) NOT NULL,
   `idsoal` int(11) NOT NULL,
   `isi_jawaban` text DEFAULT NULL,
   `benarkah` tinyint(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Dumping data for table `jawaban`
@@ -126,12 +129,13 @@ INSERT INTO `jawaban` (`idjawaban`, `idsoal`, `isi_jawaban`, `benarkah`) VALUES
 -- Table structure for table `soal`
 --
 
+DROP TABLE IF EXISTS `soal`;
 CREATE TABLE `soal` (
   `idsoal` int(11) NOT NULL,
   `nomor` int(11) DEFAULT NULL,
   `pertanyaan` text DEFAULT NULL,
   `halaman_ke` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Dumping data for table `soal`
